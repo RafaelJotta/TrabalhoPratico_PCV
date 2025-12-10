@@ -9,9 +9,8 @@ public class Grafo {
 
     private int[][] matrizAdjacencia;
     private int numeroVertices;
-    private static final int INFINITO = 999999; // Valor alto para representar "sem conexão"
+    private static final int INFINITO = 999999;
 
-    // --- GETTERS MANUAIS ---
     public int getNumeroVertices() {
         return numeroVertices;
     }
@@ -26,10 +25,8 @@ public class Grafo {
             String linha = br.readLine();
             if (linha == null) throw new IOException("Arquivo vazio.");
 
-            // Lê o número de vértices (primeira linha)
             inicializarGrafo(parseInteiroSeguro(linha));
 
-            // Lê as linhas seguintes
             while ((linha = br.readLine()) != null) {
                 parseLinha(linha);
             }
@@ -41,7 +38,6 @@ public class Grafo {
 
         String[] linhas = texto.trim().split("\\R");
 
-        // A primeira linha é o número de vértices
         if (linhas.length > 0) {
             inicializarGrafo(parseInteiroSeguro(linhas[0]));
 
@@ -55,7 +51,6 @@ public class Grafo {
         this.numeroVertices = n;
         this.matrizAdjacencia = new int[numeroVertices][numeroVertices];
 
-        // Inicializa com INFINITO para evitar que conexões não lidas sejam consideradas custo 0
         for (int i = 0; i < numeroVertices; i++) {
             for (int j = 0; j < numeroVertices; j++) {
                 if (i == j) {
@@ -71,11 +66,8 @@ public class Grafo {
         linha = linha.trim();
         if (linha.isEmpty()) return;
 
-        // Substitui traços estranhos (–) por hífen padrão (-)
         linha = linha.replace("–", "-");
 
-        // Divide pelo PRIMEIRO espaço em branco (ignorando tabs ou múltiplos espaços)
-        // Ex: "0 0-40; 1-50;" vira ["0", "0-40; 1-50;"]
         String[] partes = linha.split("\\s+", 2);
 
         if (partes.length < 2) return;
@@ -84,7 +76,6 @@ public class Grafo {
             int origem = Integer.parseInt(partes[0].trim());
             String conexoesStr = partes[1];
 
-            // Divide por ";" para pegar os pares
             String[] pares = conexoesStr.split(";");
 
             for (String par : pares) {
@@ -107,9 +98,7 @@ public class Grafo {
         }
     }
 
-    // Método auxiliar para limpar strings antes de converter para int
     private int parseInteiroSeguro(String str) {
-        // Remove tudo que não for dígito
         String limpa = str.replaceAll("[^0-9]", "");
         if (limpa.isEmpty()) return 0;
         return Integer.parseInt(limpa);

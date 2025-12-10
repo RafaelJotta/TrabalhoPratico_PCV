@@ -15,8 +15,6 @@ public class ForcaBruta implements Algoritmo {
         this.n = grafo.getNumeroVertices();
         this.matriz = grafo.getMatrizAdjacencia();
 
-        // Mantemos a heurística gulosa inicial para ajudar a podar ramos ruins
-        // Isso faz o algoritmo ser EXATO, mas muito mais rápido que o fatorial puro
         calcularSolucaoInicialGulosa();
 
         boolean[] visitado = new boolean[n];
@@ -64,8 +62,7 @@ public class ForcaBruta implements Algoritmo {
     }
 
     private void permutar(int nivel, double custoAtual, boolean[] visitado, int[] caminho) {
-        // PODA: Se o custo atual já passou do melhor que temos, nem continua.
-        // Isso economiza MUITO tempo sem perder a precisão.
+
         if (custoAtual >= menorCusto) {
             return;
         }
@@ -83,7 +80,7 @@ public class ForcaBruta implements Algoritmo {
 
         for (int i = 0; i < n; i++) {
             if (!visitado[i]) {
-                // Só entra se houver conexão válida
+
                 if (matriz[anterior][i] > 0 && matriz[anterior][i] < 999999) {
                     visitado[i] = true;
                     caminho[nivel] = i;

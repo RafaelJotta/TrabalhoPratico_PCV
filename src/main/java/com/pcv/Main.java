@@ -13,7 +13,6 @@ public class Main extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ui/Interface.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
 
-        // Adiciona o CSS do BootstrapFX
         scene.getStylesheets().add(org.kordamp.bootstrapfx.BootstrapFX.bootstrapFXStylesheet());
 
         stage.setTitle("Trabalho Prático 4 - Caixeiro Viajante");

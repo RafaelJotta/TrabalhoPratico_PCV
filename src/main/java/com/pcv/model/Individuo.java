@@ -6,10 +6,10 @@ import java.util.List;
 
 public class Individuo implements Comparable<Individuo> {
 
-    private int[] genes; // Sequência de cidades visitadas (Permutação)
+    private int[] genes;
     private double custoTotal; // O "Fitness"
 
-    // --- GETTERS E SETTERS MANUAIS ---
+
     public int[] getGenes() {
         return genes;
     }
@@ -21,7 +21,7 @@ public class Individuo implements Comparable<Individuo> {
     public void setCustoTotal(double custoTotal) {
         this.custoTotal = custoTotal;
     }
-    // ---------------------------------
+
 
     public Individuo(int numeroCidades) {
         this.genes = new int[numeroCidades];
